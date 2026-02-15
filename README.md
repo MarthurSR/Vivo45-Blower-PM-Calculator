@@ -1,0 +1,4 @@
+# Vivo45 Blower PM Calculator
+This is a simple CLI program written in C++ for determining when a blower should be replaced on a Breas Medical Vivo45 ventilator, according to the manufacturer-specified maintenance schedule (every 20,000 hours). Replacing the blower and/or the CPU board on the device will cause this number to change, and the objective of this program is to make determining this number easier for technical staff.
+## Disclaimer
+This program is NOT in any way affiliated with Breas Medical, their products, or their services; this is an open-source project created for only the purposes of simplifying service for manufacturer-certified biomedical equipment technicians. Furthermore, this program is ONLY for use by biomedical equipment technicians who have received certification to perofrm service on Breas Vivo45 devices directly by the manufacturer.
