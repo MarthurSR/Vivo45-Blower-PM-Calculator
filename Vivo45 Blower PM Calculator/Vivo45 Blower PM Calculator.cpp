@@ -11,6 +11,8 @@ using namespace std;
 //Function forward declarations
 bool    blowerWasReplacedPrompt();
 bool    cpuWasReplacedPrompt();
+bool    blowerWasReplacedPrevPrompt();
+int     blowerHoursPrevPrompt();
 int     blowerHoursBeforePrompt();
 int     blowerHoursAfterPrompt();
 float   convertToInt(float userInput);
@@ -20,19 +22,27 @@ void    clearScreen();
 void    pauseScreen();
 
 //Blower replacement schedule; default is 20,000 hours
-const int blowerSchedule = 20000;
+int blowerSchedule = 20000;
 
 int main()
 {
     //User Prompts
-    bool    blowerWasReplaced   = blowerWasReplacedPrompt();
-    bool    cpuWasReplaced      = cpuWasReplacedPrompt();
-    int     blowerHoursBefore   = blowerHoursBeforePrompt();
-    int     blowerHoursAfter    = blowerHoursAfterPrompt();
-    bool    errorCheckHours     = false;
-    bool    errorLogic          = false;
-    bool    errorNegativeOutput = false;
-    int     nextBlowerDue       = 0;
+    bool blowerWasReplaced = blowerWasReplacedPrompt();
+    if (blowerWasReplaced == false)
+    {
+        bool blowerWasReplacedPrev = blowerWasReplacedPrevPrompt();
+        if (blowerWasReplacedPrev == true)
+        {
+            blowerSchedule = blowerHoursPrevPrompt();
+        }
+    }
+    bool    cpuWasReplaced          = cpuWasReplacedPrompt();
+    int     blowerHoursBefore       = blowerHoursBeforePrompt();
+    int     blowerHoursAfter        = blowerHoursAfterPrompt();
+    bool    errorCheckHours         = false;
+    bool    errorLogic              = false;
+    bool    errorNegativeOutput     = false;
+    int     nextBlowerDue           = 0;
     string  blowerWasReplacedOutput = "";
     string  cpuWasReplacedOutput    = "";
 
@@ -98,7 +108,7 @@ int main()
     {
         cout << endl << "Next due hours for blower is negative; verify your inputs!" << endl << endl;
     }
-    else 
+    else
     {
         cout << endl << endl << endl;
     }
@@ -117,6 +127,30 @@ bool blowerWasReplacedPrompt()
     while (inputAccept == false)
     {
         cout << endl << "Was the Blower replaced on this device?" << endl << "Type 'Yes' or 'No' - ";
+        cin >> wasReplacedInput;
+        wasReplacedInput = convertToUpperCase(wasReplacedInput);
+        if (wasReplacedInput == "YES")
+        {
+            return true;
+        }
+        else if (wasReplacedInput == "NO")
+        {
+            return false;
+        }
+        clearScreen();
+        cout << "Please enter a valid input!";
+    }
+}
+
+//ScriptDoc - Asks user if the blower was replaced during a previous service
+bool blowerWasReplacedPrevPrompt()
+{
+    bool inputAccept = false;
+    string wasReplacedInput = "";
+    clearScreen();
+    while (inputAccept == false)
+    {
+        cout << endl << "Was the Blower replaced in a previous service on this device?" << endl << "Type 'Yes' or 'No' - ";
         cin >> wasReplacedInput;
         wasReplacedInput = convertToUpperCase(wasReplacedInput);
         if (wasReplacedInput == "YES")
@@ -176,6 +210,27 @@ int blowerHoursBeforePrompt()
     }
 }
 
+//ScriptDoc - Asks user for the next due blower hours before the current service
+int blowerHoursPrevPrompt()
+{
+    bool inputAccept = false;
+    float hoursInput = 0.0;
+    clearScreen();
+    while (inputAccept == false)
+    {
+        cout << endl << "What were the next due blower hours before this service?" << endl << "Type any integer - ";
+        cin >> hoursInput;
+        hoursInput = convertToInt(hoursInput);
+        if (hoursInput >= 0)
+        {
+            return hoursInput;
+        }
+        clearScreen();
+        cout << "Please enter a valid input!";
+    }
+}
+
+//ScriptDoc - Asks user for the use hours on the device after the repair
 int blowerHoursAfterPrompt()
 {
     bool inputAccept = false;
@@ -238,14 +293,3 @@ void pauseScreen()
 {
     system("pause");
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
